@@ -29,4 +29,4 @@ def apply_watermark(logits, vocabulary, green_list, delta):
             logit += delta
         p_watermarked.append((token, logit))
 
-    return [logit for logit, token in p_watermarked]
+    return [logit for token, logit in p_watermarked]
