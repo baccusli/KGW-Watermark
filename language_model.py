@@ -36,3 +36,23 @@ def sample_token(vocabulary, probabilities, rng=None):
             return token
 
     return vocabulary[-1]
+
+class BigramLanguageModel:
+    def __init__(self, vocabulary):
+        self.transitions = {
+            "cat": [0.1, 2.0, 0.5],
+            "dog": [1.5, 0.2, 0.8],
+            "bird": [0.3, 0.7, 1.8]
+        }
+
+        if any(token not in self.transitions for token in vocabulary):
+            raise ValueError("Vocabulary has to be in transitions.")
+
+        self.vocabulary = vocabulary
+
+
+    def get_logits(self, previous_token):
+        if previous_token not in self.vocabulary:
+            raise ValueError("Previous token needs to be in the vocabulary.")
+        
+        return self.transitions[previous_token].copy()
