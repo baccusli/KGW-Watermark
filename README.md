@@ -27,21 +27,21 @@ Using a custom, hardware-efficient testing framework, I will embed watermarks du
     * Usability Logging
 
 * Phase 1: Research
-    Research watermarking methods
-    Understand concepts and maths
+    * Research watermarking methods
+    * Understand concepts and maths
 
 * Phase 2: Feasibility
-    Investigate llama.cpp
-    Select watermarking methods to implement
+    * Investigate llama.cpp
+    * Select watermarking methods to implement
 
 * Phase 3: Development
-    Implement watermarking methods
-    Test implementation
-    Create new watermarking method (optional)
-    Integrate llama.cpp
+    * Implement watermarking methods
+    * Test implementation
+    * Create new watermarking method (optional)
+    * Integrate llama.cpp
 
 * Phase 4: Evaluation
-    Design experiments (reproducibility)
-    Compare results
-    Analyze and explain
-    Write report and create presentation
+    * Design experiments (reproducibility)
+    * Compare results
+    * Analyze and explain
+    * Write report and create presentation
