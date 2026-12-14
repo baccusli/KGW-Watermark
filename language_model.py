@@ -45,7 +45,7 @@ class BigramLanguageModel:
             "bird": [0.3, 0.7, 1.8]
         }
 
-        if not all(len(logits) == len(vocabulary) for logits in transitions.values()):
+        if any(token not in transitions for token in vocabulary)::
             raise ValueError("Vocabulary has to be in transitions.")
 
         if not vocabulary:
