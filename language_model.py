@@ -45,7 +45,7 @@ class BigramLanguageModel:
             "bird": [0.3, 0.7, 1.8]
         }
 
-        if any(token not in transitions for token in vocabulary)::
+        if any(token not in self.transitions for token in vocabulary):
             raise ValueError("Vocabulary has to be in transitions.")
 
         if not vocabulary:
