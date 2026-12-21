@@ -47,7 +47,7 @@ class BigramLanguageModel:
             raise ValueError("Each transition list must match the number of tokens.")
 
         self.transitions = transitions
-        self.vocabulary = list(transitions.key())
+        self.vocabulary = list(transitions.keys())
 
 
     def get_logits(self, previous_token):
