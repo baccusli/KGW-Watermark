@@ -53,3 +53,6 @@ def test_sample_token_empty_probabilities():
     with pytest.raises(ValueError):
         sample_token(["cat", "dog"], [])
 
+def test_sample_token_non_finite_probability():
+    with pytest.raises(ValueError):
+        sample_token(["cat", "dog"], [float("nan"), 1.0])
