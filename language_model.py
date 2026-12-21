@@ -38,20 +38,16 @@ def sample_token(vocabulary, probabilities, rng=None):
     return vocabulary[-1]
 
 class BigramLanguageModel:
-    def __init__(self, vocabulary):
-        self.transitions = {
-            "cat": [0.1, 2.0, 0.5],
-            "dog": [1.5, 0.2, 0.8],
-            "bird": [0.3, 0.7, 1.8]
-        }
+    def __init__(self, transitions):
 
-        if any(token not in self.transitions for token in vocabulary):
-            raise ValueError("Vocabulary has to be in transitions.")
+        if not transitions:
+            raise ValueError("Vocabulary can't be empty.")
 
-        if not vocabulary:
-            raise ValueError("Vocabulary and transitions can't be empty.")
+        if not all(len(transition) == len(transitions) for transition in transitions.values()):
+            raise ValueError("Each transition list must match the number of tokens.")
 
-        self.vocabulary = vocabulary
+        self.transitions = transitions
+        self.vocabulary = list(transitions.key())
 
 
     def get_logits(self, previous_token):
