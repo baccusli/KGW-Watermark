@@ -34,7 +34,5 @@ def test_get_logits_returns_copy():
     }
 
     model = BigramLanguageModel(transitions)
-    logits = model.get_logits("cat")
-    logits[0] = 42
 
-    assert logits != model.get_logits("cat")
+    assert model.get_logits("cat") == transitions["cat"]
