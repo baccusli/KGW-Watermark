@@ -29,4 +29,4 @@ def test_generate_text_accepts_bos():
     num_tokens = 1
     text = generate_text(model, num_tokens)
 
-    assert text[0] != "<BOS>" or text[0] in model.vocabulary
+    assert text[0] != "<BOS>" and text[0] in model.vocabulary
