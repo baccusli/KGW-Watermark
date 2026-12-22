@@ -46,7 +46,9 @@ class BigramLanguageModel:
         if "<BOS>" not in transitions:
             raise ValueError("Transitions must have <BOS>.")
 
-        if not all(len(transition) == len(transitions) for transition in transitions.values()):
+        expected_length = len(transitions) - 1
+
+        if not all(len(transition) == expected_length for transition in transitions.values()):
             raise ValueError("Each transition list must match the number of tokens.")
 
         self.transitions = transitions
