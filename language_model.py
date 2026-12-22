@@ -55,6 +55,9 @@ class BigramLanguageModel:
 
 
     def get_logits(self, previous_token):
+        if previous_token == "<BOS>":
+            return self.transitions[previous_token]
+
         if previous_token not in self.vocabulary:
             raise ValueError("Previous token needs to be in the vocabulary.")
         
