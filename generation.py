@@ -1,4 +1,4 @@
-from language_model import BigramLanguageModel
+from language_model import BigramLanguageModel, softmax, sample_token
 
 def generate_text(model, num_tokens, watermark = False, secret_key = None, gamma = None, delta = None):
     if watermark:
@@ -10,3 +10,19 @@ def generate_text(model, num_tokens, watermark = False, secret_key = None, gamma
 
     if num_tokens < 1:
         raise ValueError("num_tokens can't be smaller than 1.")
+
+    text = []
+
+    logits = model.get_logits("<BOS>")
+    probabilities = softmax(logits)
+    prev_token = sample_token(model.vocabulary, probabilities)
+    text.append(prev_token)
+
+    for _ in range(num_tokens - 1):
+        logits = model.get_logits(prev_token)
+        probabilities = softmax(logits)
+        prev_token = sample_token(model.vocabulary, probabilities)
+
+        text.append(prev_token)
+
+    return text
