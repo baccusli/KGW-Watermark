@@ -24,4 +24,4 @@ def test_bigram_valid_transitions():
     model = BigramLanguageModel(transitions)
 
     assert model.transitions == transitions
-    assert model.vocabulary == list(transitions.keys())
+    assert model.vocabulary == ["cat", "dog", "bird"]

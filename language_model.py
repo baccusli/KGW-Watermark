@@ -46,13 +46,12 @@ class BigramLanguageModel:
         if "<BOS>" not in transitions:
             raise ValueError("Transitions must have <BOS>.")
 
-        expected_length = len(transitions) - 1
+        self.vocabulary = [token for token in transitions.keys() if token != "<BOS>"]
 
-        if not all(len(transition) == expected_length for transition in transitions.values()):
+        if not all(len(transition) == len(self.vocabulary) for transition in transitions.values()):
             raise ValueError("Each transition list must match the number of tokens.")
 
         self.transitions = transitions
-        self.vocabulary = list(transitions.keys())
 
 
     def get_logits(self, previous_token):
