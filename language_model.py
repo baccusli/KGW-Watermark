@@ -46,6 +46,9 @@ class BigramLanguageModel:
         if "<BOS>" not in transitions:
             raise ValueError("Transitions must have <BOS>.")
 
+        if len(transitions) < 2:
+            raise ValueError("Transitions shouldn't only have <BOS>.")
+
         self.vocabulary = [token for token in transitions.keys() if token != "<BOS>"]
 
         if not all(len(transition) == len(self.vocabulary) for transition in transitions.values()):
