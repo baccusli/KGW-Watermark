@@ -43,3 +43,16 @@ def test_generate_text_invalid_num_tokens():
     num_tokens = 0
     with pytest.raises(ValueError):
         text = generate_text(model, num_tokens)
+
+def test_generate_text_missing_watermark_parameters():
+    transitions = {
+        "<BOS>": [3.4, 0.2, 0.4],
+        "cat": [0.1, 2.0, 0.5],
+        "dog": [1.5, 0.2, 0.8],
+        "bird": [0.3, 0.7, 1.8]
+    }
+
+    model = BigramLanguageModel(transitions)
+    num_tokens = 42
+    with pytest.raises(ValueError):
+        text = generate_text(model, num_tokens, watermark = True)
