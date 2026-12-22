@@ -16,3 +16,17 @@ def test_generate_text_num_tokens():
     text = generate_text(model, num_tokens)
 
     assert len(text) == num_tokens
+
+def test_generate_text_accepts_bos():
+    transitions = {
+        "<BOS>": [3.4, 0.2, 0.4],
+        "cat": [0.1, 2.0, 0.5],
+        "dog": [1.5, 0.2, 0.8],
+        "bird": [0.3, 0.7, 1.8]
+    }
+
+    model = BigramLanguageModel(transitions)
+    num_tokens = 1
+    text = generate_text(model, num_tokens)
+
+    assert text[0] != "<BOS>" or text[0] in model.vocabulary
