@@ -7,3 +7,6 @@ def generate_text(model, num_tokens, watermark = False, secret_key = None, gamma
 
     if model is None or num_tokens is None:
         raise ValueError("model and num_tokens cannot be None.")
+
+    if num_tokens < 1:
+        raise ValueError("num_tokens can't be smaller than 1.")
