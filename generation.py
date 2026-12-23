@@ -27,7 +27,7 @@ def generate_text(model, num_tokens, watermark = False, secret_key = None, gamma
         
         if watermark:
             green_list = generate_green_list(model.vocabulary, secret_key, prev_token, gamma)
-            logits = apply_watermark(model.transitions[prev_token], model.vocabulary, green_list, delta)
+            logits = apply_watermark(model.get_logits(prev_token), model.vocabulary, green_list, delta)
 
         probabilities = softmax(logits)
         prev_token = sample_token(model.vocabulary, probabilities, rng)
