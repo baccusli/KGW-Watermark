@@ -5,6 +5,11 @@ from watermark import generate_green_list
 def detect_watermark(tokens, vocabulary, secret_key, gamma):
     T = len(tokens)
 
+    if T == 0:
+        raise ValueError("Can't detect watermark in 0 tokens.")
+    if not (0 < gamma < 1):
+        raise ValueError("Gamma must be between 0 and 1.")
+
     G = 0
     prev_token = "<BOS>"
 
