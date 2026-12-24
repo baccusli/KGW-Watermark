@@ -25,4 +25,4 @@ def detect_watermark(tokens, vocabulary, secret_key, gamma):
 
     z_score = (G - (gamma * T)) / (math.sqrt(T * gamma * (1 - gamma)))
 
-    return z_score
+    return G, T, G/T, z_score
