@@ -14,6 +14,9 @@ def detect_watermark(tokens, vocabulary, secret_key, gamma):
     prev_token = "<BOS>"
 
     for token in tokens:
+        if not token in vocabulary:
+            raise ValueError("Not all tokens are in the vocabulary.")
+
         green_list = generate_green_list(vocabulary, secret_key, prev_token=prev_token, gamma=gamma)
         if token in green_list:
             G += 1
