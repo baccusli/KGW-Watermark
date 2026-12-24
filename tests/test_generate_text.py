@@ -70,7 +70,7 @@ def test_generate_text_without_watermark():
     num_tokens = 42
     rng = random.Random(42)
     
-    tokens = generate_text(model, num_tokens, watermark = None, rng)
+    tokens = generate_text(model, num_tokens, rng = rng)
     
     assert len(tokens) == num_tokens
     assert all(token in model.vocabulary for token in tokens)
