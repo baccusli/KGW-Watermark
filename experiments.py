@@ -4,6 +4,14 @@ from language_model import BigramLanguageModel
 from generation import generate_text
 from detector import detect_watermark
 
+def generate_vocabulary(vocabulary_size):
+    vocabulary = ["<BOS>"]
+
+    for i in range(vocabulary_size):
+        vocabulary.append(f"tok_{i}")
+
+    return vocabulary
+
 def run_experiment():
     transitions = {
         "<BOS>": [2.3, 0.2, 1.0, 0.9, 2.6, 2.4, 3.1, 0.4, 1.5, 0.2, 0.8, 1.8, 0.2, 0.8, 2.3, 2.0, 0.8, 2.1, 2.9, 0.1, 2.8, 2.5, 1.3, 0.6, 3.4, 1.2, 0.4, 0.4, 3.0, 2.2, 2.8, 2.6, 1.9, 3.4, 1.4, 2.0, 2.9, 2.2, 3.0, 2.1, 2.5, 0.3, 0.9, 1.1, 0.4, 0.9, 0.4, 1.0, 2.3, 1.3],
