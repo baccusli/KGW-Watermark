@@ -13,6 +13,7 @@ def generate_green_list(vocabulary, secret_key, previous_token, gamma):
 
     rng = random.Random(seed)
     
+    vocabulary = list(vocabulary)
     num_green = int(len(vocabulary) * gamma)
     shuffled = vocabulary.copy()
     rng.shuffle(shuffled)
