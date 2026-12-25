@@ -4,6 +4,17 @@ from language_model import BigramLanguageModel
 from generation import generate_text
 from detector import detect_watermark
 
+def generate_logits(vocabulary_size):
+    logits = []
+
+    for _ in range (vocabulary_size):
+        row = []
+        for _ in range(vocabulary_size):
+            row.append(random.uniform(0.1, 5.0))
+        logits.append(row)
+
+    return logits        
+
 def generate_vocabulary(vocabulary_size):
     if vocabulary_size < 2:
         raise ValueError("vocabulary_size should be at least 2.")
