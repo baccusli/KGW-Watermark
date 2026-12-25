@@ -5,6 +5,9 @@ from generation import generate_text
 from detector import detect_watermark
 
 def generate_vocabulary(vocabulary_size):
+    if vocabulary_size < 2:
+        raise ValueError("vocabulary_size should be at least 2.")
+    
     vocabulary = ["<BOS>"]
 
     for i in range(vocabulary_size):
