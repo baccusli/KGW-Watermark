@@ -7,7 +7,7 @@ from detector import detect_watermark
 def generate_logits(vocabulary_size):
     logits = []
 
-    for _ in range (vocabulary_size):
+    for _ in range (vocabulary_size + 1): # + 1 for <BOS> token
         row = []
         for _ in range(vocabulary_size):
             row.append(random.uniform(0.1, 5.0))
@@ -18,13 +18,17 @@ def generate_logits(vocabulary_size):
 def generate_vocabulary(vocabulary_size):
     if vocabulary_size < 2:
         raise ValueError("vocabulary_size should be at least 2.")
+
+    logits = generate_logits(vocabulary_size)
+
+    transitions = {}
     
-    vocabulary = ["<BOS>"]
+    transitions["<BOS>"] = logits[0]
 
     for i in range(vocabulary_size):
-        vocabulary.append(f"tok_{i}")
+        transitions[f"tok_{i}"] = transitions[i + 1]
 
-    return vocabulary
+    return transitions
 
 def run_experiment():
     transitions = {
