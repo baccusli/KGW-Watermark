@@ -26,7 +26,7 @@ def generate_vocabulary(vocabulary_size):
     transitions["<BOS>"] = logits[0]
 
     for i in range(vocabulary_size):
-        transitions[f"tok_{i}"] = transitions[i + 1]
+        transitions[f"tok_{i}"] = logits[i + 1]
 
     return transitions
 
