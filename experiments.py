@@ -37,7 +37,7 @@ def generate_vocabulary(vocabulary_size, rng=None):
 
     return transitions
 
-def run_experiment(vocabulary_size, num_tokens, rng=None, repetitions=1):
+def run_experiment(vocabulary_size, num_tokens, rng=None, repetitions=30, gamma=0.5, delta=2.0):
     if rng is None:
         rng = random.Random()
 
@@ -47,18 +47,22 @@ def run_experiment(vocabulary_size, num_tokens, rng=None, repetitions=1):
 
     proportions_no_watermark = []
     proportions_watermark = []
+    z_watermark_list = []
+    z_no_watermark_list = []
 
     for _ in range(repetitions):
         if repetitions > 1:
             rng = random.Random()
         tokens_no_watermark = generate_text(model=model, num_tokens=num_tokens, watermark=False, secret_key="secret", rng=rng)
-        tokens_watermark = generate_text(model=model, num_tokens=num_tokens, watermark=True, secret_key="secret", gamma=0.5, delta=2.0, rng=rng)
+        tokens_watermark = generate_text(model=model, num_tokens=num_tokens, watermark=True, secret_key="secret", gamma=gamma, delta=delta, rng=rng)
 
-        g_no_watermark, t_no_watermark, gt_no_watermark, z_no_watermark = detect_watermark(tokens=tokens_no_watermark, vocabulary=model.vocabulary, secret_key= "secret", gamma=0.5)
-        g_watermark, t_watermark, gt_watermark, z_watermark = detect_watermark(tokens=tokens_watermark, vocabulary=model.vocabulary, secret_key="secret", gamma=0.5)
+        g_no_watermark, t_no_watermark, gt_no_watermark, z_no_watermark = detect_watermark(tokens=tokens_no_watermark, vocabulary=model.vocabulary, secret_key= "secret", gamma=gamma)
+        g_watermark, t_watermark, gt_watermark, z_watermark = detect_watermark(tokens=tokens_watermark, vocabulary=model.vocabulary, secret_key="secret", gamma=gamma)
 
         proportions_no_watermark.append(gt_no_watermark)
         proportions_watermark.append(gt_watermark)
+        z_no_watermark_list.append(z_no_watermark)
+        z_watermark_list.append(z_watermark)
 
     if repetitions == 1:
         print(f"Without watermark: {g_no_watermark}, {t_no_watermark}, {gt_no_watermark}, {z_no_watermark}")
@@ -67,13 +71,32 @@ def run_experiment(vocabulary_size, num_tokens, rng=None, repetitions=1):
         print("Without watermark")
         print(f"Proportion mean: ", statistics.mean(proportions_no_watermark))
         print(f"Proportion stdev: ", statistics.stdev(proportions_no_watermark))
+        print(f"z score mean: ", statistics.mean(z_no_watermark_list))
+        print(f"z score stdev: ", statistics.stdev(z_no_watermark_list))
         print("With watermark")
         print(f"Proportion mean: ", statistics.mean(proportions_watermark))
         print(f"Proportion stdev: ", statistics.stdev(proportions_watermark))
+        print(f"z score mean: ", statistics.mean(z_watermark_list))
+        print(f"z score stdev: ", statistics.stdev(z_watermark_list))
 
-print("10 vocabulary")
-run_experiment(10, 1000, repetitions=30)
-print("50 vocabulary")
-run_experiment(50, 1000, repetitions=30)
-print("100 vocabulary")
-run_experiment(100, 1000, repetitions=30)
+    return proportions_no_watermark, proportions_watermark, z_watermark_list, z_no_watermark_list
+
+print("Tokens = 100")
+run_experiment(50, 100)
+print("")
+
+print("Tokens = 250")
+run_experiment(50, 250)
+print("")
+
+print("Tokens = 500")
+run_experiment(50, 500)
+print("")
+
+print("Tokens = 1000")
+run_experiment(50, 1000)
+print("")
+
+print("Tokens = 2000")
+run_experiment(50, 2000)
+print("")
