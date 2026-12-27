@@ -1,4 +1,5 @@
 import random
+import statistics
 
 from language_model import BigramLanguageModel
 from generation import generate_text
@@ -36,19 +37,43 @@ def generate_vocabulary(vocabulary_size, rng=None):
 
     return transitions
 
-def run_experiment(vocabulary_size, num_tokens):
-    rng = random.Random(42)
+def run_experiment(vocabulary_size, num_tokens, rng=None, repetitions=1):
+    if rng is None:
+        rng = random.Random()
+
     transitions = generate_vocabulary(vocabulary_size, rng)
 
     model = BigramLanguageModel(transitions)
 
-    tokens_no_watermark = generate_text(model=model, num_tokens=num_tokens, watermark=False, secret_key="secret", rng=rng)
-    tokens_watermark = generate_text(model=model, num_tokens=num_tokens, watermark=True, secret_key="secret", gamma=0.5, delta=2.0, rng=rng)
+    proportions_no_watermark = []
+    proportions_watermark = []
 
-    g_no_watermark, t_no_watermark, gt_no_watermark, z_no_watermark = detect_watermark(tokens=tokens_no_watermark, vocabulary=model.vocabulary, secret_key= "secret", gamma=0.5)
-    g_watermark, t_watermark, gt_watermark, z_watermark = detect_watermark(tokens=tokens_watermark, vocabulary=model.vocabulary, secret_key="secret", gamma=0.5)
+    for _ in range(repetitions):
+        if repetitions > 1:
+            rng = random.Random()
+        tokens_no_watermark = generate_text(model=model, num_tokens=num_tokens, watermark=False, secret_key="secret", rng=rng)
+        tokens_watermark = generate_text(model=model, num_tokens=num_tokens, watermark=True, secret_key="secret", gamma=0.5, delta=2.0, rng=rng)
 
-    print(f"Without watermark: {g_no_watermark}, {t_no_watermark}, {gt_no_watermark}, {z_no_watermark}")
-    print(f"With watermark: {g_watermark}, {t_watermark}, {gt_watermark}, {z_watermark}")
+        g_no_watermark, t_no_watermark, gt_no_watermark, z_no_watermark = detect_watermark(tokens=tokens_no_watermark, vocabulary=model.vocabulary, secret_key= "secret", gamma=0.5)
+        g_watermark, t_watermark, gt_watermark, z_watermark = detect_watermark(tokens=tokens_watermark, vocabulary=model.vocabulary, secret_key="secret", gamma=0.5)
 
-run_experiment(100, 1000)
+        proportions_no_watermark.append(gt_no_watermark)
+        proportions_watermark.append(gt_watermark)
+
+    if repetitions == 1:
+        print(f"Without watermark: {g_no_watermark}, {t_no_watermark}, {gt_no_watermark}, {z_no_watermark}")
+        print(f"With watermark: {g_watermark}, {t_watermark}, {gt_watermark}, {z_watermark}")
+    else:
+        print("Without watermark")
+        print(f"Proportion mean: ", statistics.mean(proportions_no_watermark))
+        print(f"Proportion stdev: ", statistics.stdev(proportions_no_watermark))
+        print("With watermark")
+        print(f"Proportion mean: ", statistics.mean(proportions_watermark))
+        print(f"Proportion stdev: ", statistics.stdev(proportions_watermark))
+
+print("10 vocabulary")
+run_experiment(10, 1000, repetitions=30)
+print("50 vocabulary")
+run_experiment(50, 1000, repetitions=30)
+print("100 vocabulary")
+run_experiment(100, 1000, repetitions=30)
