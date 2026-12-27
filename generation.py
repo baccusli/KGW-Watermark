@@ -1,4 +1,4 @@
-from language_model import BigramLanguageModel, softmax, sample_token
+from language_model import softmax, sample_token
 from watermark import generate_green_list, apply_watermark
 import random
 
