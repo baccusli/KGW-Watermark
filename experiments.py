@@ -56,8 +56,8 @@ def run_experiment(vocabulary_size, num_tokens, rng=None, repetitions=30, gamma=
         tokens_no_watermark = generate_text(model=model, num_tokens=num_tokens, watermark=False, secret_key="secret", rng=rng)
         tokens_watermark = generate_text(model=model, num_tokens=num_tokens, watermark=True, secret_key="secret", gamma=gamma, delta=delta, rng=rng)
 
-        g_no_watermark, t_no_watermark, gt_no_watermark, z_no_watermark = detect_watermark(tokens=tokens_no_watermark, vocabulary=model.vocabulary, secret_key= "secret", gamma=gamma)
-        g_watermark, t_watermark, gt_watermark, z_watermark = detect_watermark(tokens=tokens_watermark, vocabulary=model.vocabulary, secret_key="secret", gamma=gamma)
+        g_no_watermark, t_no_watermark, gt_no_watermark, z_no_watermark = detect_watermark(tokens=tokens_no_watermark, vocabulary=model.vocabulary, secret_key= "wrong_secret", gamma=gamma)
+        g_watermark, t_watermark, gt_watermark, z_watermark = detect_watermark(tokens=tokens_watermark, vocabulary=model.vocabulary, secret_key="wrong_secret", gamma=gamma)
 
         proportions_no_watermark.append(gt_no_watermark)
         proportions_watermark.append(gt_watermark)
@@ -81,22 +81,5 @@ def run_experiment(vocabulary_size, num_tokens, rng=None, repetitions=30, gamma=
 
     return proportions_no_watermark, proportions_watermark, z_watermark_list, z_no_watermark_list
 
-print("Tokens = 100")
-run_experiment(50, 100)
-print("")
-
-print("Tokens = 250")
-run_experiment(50, 250)
-print("")
-
-print("Tokens = 500")
-run_experiment(50, 500)
-print("")
-
-print("Tokens = 1000")
+print("Incorrect secret key:")
 run_experiment(50, 1000)
-print("")
-
-print("Tokens = 2000")
-run_experiment(50, 2000)
-print("")
