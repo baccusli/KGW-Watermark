@@ -81,5 +81,29 @@ def run_experiment(vocabulary_size, num_tokens, rng=None, repetitions=30, gamma=
 
     return proportions_no_watermark, proportions_watermark, z_watermark_list, z_no_watermark_list
 
+def test_false_positives(vocabulary_size, num_tokens, rng=None, repetitions=30, gamma=0.5):
+    if rng is None:
+        rng = random.Random()
+
+    transitions = generate_vocabulary(vocabulary_size, rng)
+
+    model = BigramLanguageModel(transitions)
+
+    false_positives = 0
+
+    for _ in range(repetitions):
+        rng = random.Random()
+        text = generate_text(model=model, num_tokens=num_tokens, watermark=False, secret_key="secret", rng=rng)
+        g, t, proportion, z = detect_watermark(tokens=text, vocabulary=model.vocabulary, secret_key="secret", gamma=gamma)
+
+        if z > 4:
+            false_positives += 1
+
+    return false_positives
+
 print("Incorrect secret key:")
 run_experiment(50, 1000)
+print("")
+
+print("False positives:")
+print(test_false_positives(50, 1000))
