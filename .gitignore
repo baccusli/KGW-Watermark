@@ -1,3 +1,5 @@
 .venv/
+.venv-llama/
 __pycache__/
 *.py[cod]
+*.gguf
