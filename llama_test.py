@@ -5,6 +5,7 @@ llm = Llama(
     model_path="/home/baccus/Workspace/KGW_Watermark/qwen2.5-7b-instruct-q5_k_m-00001-of-00002.gguf",
     n_ctx=2048,
     n_threads=6,
+    logits_all=True,
     verbose=False
 )
 
@@ -24,7 +25,9 @@ print("Logits shape:", logits.shape)
 print("Vocabulary size:", logits.shape[1])
 print("Last logits:", logits[-1][:10])
 
-last_logits = logits[-1]
+print("Evaluated tokens:", llm.n_tokens)
+
+last_logits = llm.scores[llm.n_tokens - 1]
 
 print("Minimum:", np.min(last_logits))
 print("Maximum:", np.max(last_logits))
