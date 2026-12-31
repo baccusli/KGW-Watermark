@@ -1,5 +1,5 @@
 from llama_cpp import Llama
-import numpy as tf
+import numpy as np
 
 llm = Llama(
     model_path="/home/baccus/Workspace/KGW_Watermark/qwen2.5-7b-instruct-q5_k_m-00001-of-00002.gguf",
@@ -26,13 +26,13 @@ print("Last logits:", logits[-1][:10])
 
 last_logits = logits[-1]
 
-print("Minimum:", tf.min(last_logits))
-print("Maximum:", tf.max(last_logits))
-print("Mean:", tf.mean(last_logits))
-print("Standard deviation:", tf.std(last_logits))
+print("Minimum:", np.min(last_logits))
+print("Maximum:", np.max(last_logits))
+print("Mean:", np.mean(last_logits))
+print("Standard deviation:", np.std(last_logits))
 
 print("Highest logits:")
-top_indices = tf.argsort(last_logits)[-10:][::-1]
+top_indices = np.argsort(last_logits)[-10:][::-1]
 
 for index in top_indices:
     print(index, last_logits[index])
