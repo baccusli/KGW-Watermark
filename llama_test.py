@@ -1,3 +1,5 @@
+import token
+
 from llama_cpp import Llama
 import numpy as np
 
@@ -40,26 +42,46 @@ llm = Llama(
 # for index in top_indices:
 #     print(index, last_logits[index])
 
-
-generated_tokens = []
-
 prompt = "Artificial intelligence is"
 
+# Convert prompt into UTF-8 bytes and turns into token IDs
+tokens = llm.tokenize(prompt.encode("utf-8"))
+print(prompt, end="", flush=True)
 
-tokens = llm.tokenize(prompt.encode("utf-8")) # Convert prompt into UTF-8 bytes and turns into token IDs
 
-llm.reset() # Clears internal KV cache
-llm.eval(tokens) # Computes logits for the tokens
+# Clears internal KV cache
+llm.reset()
 
-logits = llm.scores[llm.n_tokens - 1] # Get logits for last token
+# Computes logits for the tokens
+llm.eval(tokens)
 
-print("Tokens:", tokens)
-print("Logits:", logits)
-print("Logits shape:", logits.shape)
+max_tokens = 500
+generated_tokens = []
 
-next_token = llm.sample() # Sample next token ID using logits
+for _ in range(max_tokens):
+    # Sample next token ID using logits
+    next_token = llm.sample()
 
-print("Next token ID:", next_token)
-token_str = llm.detokenize([next_token]).decode("utf-8") # Convert token ID back to string
-generated_tokens.append(token_str)
-print("Next token:", token_str)
+    generated_tokens.append(next_token)
+
+    token_str = llm.detokenize([next_token]).decode("utf-8")
+    print(token_str, end="", flush=True)
+
+    llm.eval([next_token])
+
+# # Get logits for last token
+# logits = llm.scores[llm.n_tokens - 1]
+
+# print("Tokens:", tokens)
+# print("Logits:", logits)
+# print("Logits shape:", logits.shape)
+
+# # Sample next token ID using logits
+# next_token = llm.sample()
+
+# print("Next token ID:", next_token)
+
+# # Convert token ID back to string
+# token_str = llm.detokenize([next_token]).decode("utf-8")
+# generated_tokens.append(token_str)
+# print("Next token:", token_str)
